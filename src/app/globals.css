@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0c1a1a;
+  --bg-raised: #142828;
+  --bg-overlay: #1a3333;
+  --bg-hover: rgba(52, 211, 153, 0.05);
+  --bg-active: rgba(52, 211, 153, 0.1);
+  
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  
+  --border-default: rgba(52, 211, 153, 0.1);
+  --border-strong: rgba(52, 211, 153, 0.2);
+  
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  
+  --color-error: #e5484d;
+  --color-warning: #f0a000;
+  --color-success: #30a46c;
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border-default)];
+  }
+  
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    @apply bg-[var(--bg-base)] text-[var(--text-primary)];
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  ::selection {
+    background: oklch(from var(--accent) l c h / 0.25);
+  }
+}
+
+@layer utilities {
+  .aurora-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .aurora-bg::before,
+  .aurora-bg::after {
+    content: "";
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: drift 15s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  
+  .aurora-bg::before {
+    background: radial-gradient(circle, #34d399, transparent 70%);
+    top: -20%;
+    left: -10%;
+  }
+  
+  .aurora-bg::after {
+    background: radial-gradient(circle, #06b6d4, transparent 70%);
+    bottom: -20%;
+    right: -10%;
+    animation-delay: -7s;
+  }
+  
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5%, 10%) scale(1.1); }
+    100% { transform: translate(-5%, -5%) scale(0.95); }
+  }
+  
+  .animate-fade-out {
+    animation: fadeOut 300ms ease-out forwards;
+  }
+  
+  @keyframes fadeOut {
+    to { opacity: 0; transform: scale(0.95); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
